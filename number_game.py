@@ -12,13 +12,12 @@ def number_guessing_game():
         secret_number = random.randint(1, 100)
         attempts = 0
         max_attempts = 10
-        won = False
 
         print("\n--- Number Guessing Game ---")
         print("Guess a number between 1 and 100")
         print("You have 10 attempts.")
 
-        # Allow the player to guess
+        # Guessing loop
         while attempts < max_attempts:
             try:
                 guess = int(input("\nEnter your guess: "))
@@ -31,14 +30,15 @@ def number_guessing_game():
 
                 if guess == secret_number:
                     score = 100 - (attempts - 1) * 10
-                    print("Congratulations! You guessed correctly.")
+
+                    print("\nCongratulations! You guessed correctly.")
+                    print("Correct number:", secret_number)
                     print("Attempts used:", attempts)
                     print("Your score:", score)
 
                     if score > best_score:
                         best_score = score
 
-                    won = True
                     break
 
                 elif guess < secret_number:
@@ -52,31 +52,34 @@ def number_guessing_game():
             except ValueError:
                 print("Invalid input! Please enter a whole number.")
 
-        # Display result
-        if not won:
-            print("\nGame over!")
+        # Display result if all attempts are used
+        if attempts == max_attempts and guess != secret_number:
+            print("\nGame over! You have used all your attempts.")
             print("The correct number was:", secret_number)
             print("Your score: 0")
 
         print("Best score:", best_score)
 
-        play_again = input("\nDo you want to play again? (yes/no): ").lower()
+        # Ask to play again
+        play_again = input("\nDo you want to play again? (yes/no): ").strip().lower()
 
         if play_again != "yes":
             break
 
 
-# Count words from a text file
+# Word counter using a text file
 def word_counter():
     filename = input("\nEnter the text file name: ").strip()
 
     try:
-        # Read the file content
+        # Read text file
         with open(filename, "r", encoding="utf-8") as file:
             text = file.read().lower()
 
-        # Remove punctuation and split into words
+        # Remove punctuation
         text = text.translate(str.maketrans("", "", string.punctuation))
+
+        # Split text into words
         words = text.split()
 
         if not words:
@@ -86,15 +89,19 @@ def word_counter():
         # Count word frequency
         word_counts = Counter(words)
 
+        # Display word statistics
         print("\n--- Word Count Results ---")
         print("Total words:", len(words))
         print("Unique words:", len(word_counts))
 
-        print("\nMost Frequently Used Words:")
-        print("---------------------------")
+        # Display top 10 words
+        print("\nMost Frequently Used Words")
+        print("--------------------------")
+        print(f"{'Word':<15}{'Count':>5}")
+        print("--------------------------")
 
         for word, count in word_counts.most_common(10):
-            print(f"{word:<15} {count}")
+            print(f"{word:<15}{count:>5}")
 
     except FileNotFoundError:
         print("File not found! Please check the file name.")
@@ -109,9 +116,9 @@ def main():
         print("\n===== NUMBER GAME & WORD COUNTER =====")
         print("1. Number Guessing Game")
         print("2. Word Counter")
-        print("3. Exit")
+        print("3. Quit")
 
-        choice = input("Enter your choice: ")
+        choice = input("\nEnter your choice: ").strip()
 
         if choice == "1":
             number_guessing_game()
@@ -120,11 +127,11 @@ def main():
             word_counter()
 
         elif choice == "3":
-            print("Thank you for using the program!")
+            print("\nThank you for using the program!")
             break
 
         else:
-            print("Invalid choice! Please try again.")
+            print("Invalid choice! Please select 1, 2 or 3.")
 
 
 if __name__ == "__main__":
