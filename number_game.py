@@ -4,6 +4,7 @@ import string
 from collections import Counter
 
 
+# Number guessing game
 def number_guessing_game():
     best_score = 0
 
@@ -17,6 +18,7 @@ def number_guessing_game():
         print("Guess a number between 1 and 100")
         print("You have 10 attempts.")
 
+        # Allow the player to guess
         while attempts < max_attempts:
             try:
                 guess = int(input("\nEnter your guess: "))
@@ -50,6 +52,7 @@ def number_guessing_game():
             except ValueError:
                 print("Invalid input! Please enter a whole number.")
 
+        # Display result
         if not won:
             print("\nGame over!")
             print("The correct number was:", secret_number)
@@ -63,13 +66,16 @@ def number_guessing_game():
             break
 
 
+# Count words from a text file
 def word_counter():
     filename = input("\nEnter the text file name: ").strip()
 
     try:
+        # Read the file content
         with open(filename, "r", encoding="utf-8") as file:
             text = file.read().lower()
 
+        # Remove punctuation and split into words
         text = text.translate(str.maketrans("", "", string.punctuation))
         words = text.split()
 
@@ -77,6 +83,7 @@ def word_counter():
             print("The file is empty.")
             return
 
+        # Count word frequency
         word_counts = Counter(words)
 
         print("\n--- Word Count Results ---")
@@ -96,6 +103,7 @@ def word_counter():
         print("Permission denied! Cannot read this file.")
 
 
+# Main menu
 def main():
     while True:
         print("\n===== NUMBER GAME & WORD COUNTER =====")
